@@ -38,7 +38,7 @@ Then change `frontend/.env` to `VITE_API_BASE=http://localhost:8081/api` and res
 
 ## 3. Deploy (to share form links with other people)
 
-- Backend: push the `backend` folder to GitHub; Railway redeploys. Add the variable `ANTHROPIC_API_KEY` in Railway for the AI summary.
+- Backend: push the `backend` folder to GitHub; Railway redeploys. Add the variable `GEMINI_API_KEY` in Railway for the AI summary.
 - Frontend: `npm run build` in `frontend`, upload the `dist` folder to Netlify (the `_redirects` file is already included).
 
 ## What was added to the original backend
@@ -49,8 +49,3 @@ and `/api/forms/{id}/ai-summary` feed the analytics page; errors come back as `{
 These additions were not compiled or run against MySQL when they were written:
 run the backend once and send any error message.
 
-## Before you submit
-
-- Never put real passwords or API keys in files or GitHub (the backend reads them from environment variables).
-- Delete `node_modules`, `target` and `dist` folders from the zip.
-- Fill in the report (see `report/README.txt`) and the test sheet.

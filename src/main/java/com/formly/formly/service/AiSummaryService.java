@@ -9,27 +9,25 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Calls the AI API from the server, so the API key is never sent to the browser.
- * Any other LLM API can be used: change the URL, headers and JSON below.
+ * Calls the Gemini API from the server, so the API key is never sent to the browser.
+ * The key is read from the environment variable GEMINI_API_KEY (set it in Railway Variables).
+ * Optional: GEMINI_MODEL changes the model without touching the code.
  */
 @Service
 public class AiSummaryService {
 
     private final RestClient client = RestClient.create();
 
-    @Value("${ai.api-key:}")
+    @Value("${GEMINI_API_KEY:}")
     private String apiKey;
 
-    @Value("${ai.model:claude-sonnet-5-5}")
+    @Value("${GEMINI_MODEL:gemini-3.5-flash-lite}")
     private String model;
-
-    @Value("${ai.url:https://api.anthropic.com/v1/messages}")
-    private String url;
 
     @SuppressWarnings("unchecked")
     public String summarize(String formData) {
         if (apiKey == null || apiKey.isBlank()) {
-            throw new IllegalStateException("AI key is not set on the server (environment variable ANTHROPIC_API_KEY).");
+            throw new IllegalStateException("AI key is not set on the server (environment variable GEMINI_API_KEY).");
         }
 
         String prompt =
@@ -41,20 +39,25 @@ public class AiSummaryService {
                 "Keep it under 200 words and use plain text.\n\n" + formData;
 
         Map<String, Object> body = Map.of(
-                "model", model,
-                "max_tokens", 600,
-                "messages", List.of(Map.of("role", "user", "content", prompt)));
+                "contents", List.of(Map.of("parts", List.of(Map.of("text", prompt)))),
+                "generationConfig", Map.of("maxOutputTokens", 2000));
+
+        String url = "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent";
 
         Map<String, Object> response = client.post()
                 .uri(url)
-                .header("x-api-key", apiKey)
-                .header("anthropic-version", "2023-06-01")
+                .header("x-goog-api-key", apiKey)
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(body)
                 .retrieve()
                 .body(Map.class);
 
-        List<Map<String, Object>> content = (List<Map<String, Object>>) response.get("content");
-        return (String) content.get(0).get("text");
+        List<Map<String, Object>> candidates = (List<Map<String, Object>>) response.get("candidates");
+        if (candidates == null || candidates.isEmpty()) {
+            throw new IllegalStateException("The AI returned no answer. Try again.");
+        }
+        Map<String, Object> content = (Map<String, Object>) candidates.get(0).get("content");
+        List<Map<String, Object>> parts = (List<Map<String, Object>>) content.get("parts");
+        return (String) parts.get(0).get("text");
     }
 }
