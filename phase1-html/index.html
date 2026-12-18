@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formly — Dynamic Forms</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <section class="welcome-screen" id="welcomeScreen">
+    <nav class="welcome-nav">
+      <a class="brand" href="#"><span class="brand-mark">F</span><span>formly</span></a>
+      <div><button class="btn btn-light" id="welcomeLogin">Log in</button><button class="btn btn-primary" id="welcomeSignup">Get started</button></div>
+    </nav>
+    <div class="welcome-hero">
+      <div class="welcome-copy">
+        <span class="eyebrow">A simpler way to collect information</span>
+        <h1>Create forms.<br><em>Collect insights.</em></h1>
+        <p>Build clean, responsive forms in minutes. Add questions, share your form and keep every response organized in one workspace.</p>
+        <div class="welcome-cta"><button class="btn btn-primary btn-large" id="heroSignup">Create your first form <span>→</span></button><button class="btn btn-light btn-large" id="heroLogin">I already have an account</button></div>
+        <div class="welcome-points"><span>✓ Seven question types</span><span>✓ Easy form management</span><span>✓ Response overview</span></div>
+      </div>
+      <div class="welcome-art">
+        <div class="mock-window"><div class="mock-top"><i></i><i></i><i></i><span>New feedback form</span></div><div class="mock-body"><span class="mock-tag">FORM PREVIEW</span><h3>Help us improve</h3><p>We'd love to hear what you think.</p><label>Your name</label><div class="mock-input">Enter your answer</div><label>How was your experience?</label><div class="mock-choice">◯ &nbsp; Excellent</div><div class="mock-choice">◯ &nbsp; Good</div><div class="mock-choice">◯ &nbsp; Could be better</div><div class="mock-submit">Submit response</div></div></div>
+        <div class="float-note"><b>✦</b><span><strong>Responses organized</strong><small>All in one workspace</small></span></div>
+      </div>
+    </div>
+    <div class="welcome-footer">FORMly <span>Thoughtful forms, made simple.</span></div>
+  </section>
+  <section class="auth-screen" id="authScreen" hidden>
+    <div class="auth-card">
+      <button class="back-home" id="backHome">← Back to home</button>
+      <a class="brand auth-brand" href="#"><span class="brand-mark">F</span><span>formly</span></a>
+      <div id="authContent"></div>
+      <p class="auth-note">Phase 1 demo account · Information is stored only in this browser.</p>
+    </div>
+  </section>
+\n  <div class="app-shell" id="workspaceApp">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page="dashboard"><span class="brand-mark">F</span><span>formly</span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav>
+        <a class="nav-link active" href="#" data-page="dashboard"><span>▦</span> Dashboard</a>
+        <a class="nav-link" href="#" data-page="forms"><span>▤</span> My forms</a>
+        <a class="nav-link" href="#" data-page="responses"><span>▧</span> Responses</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">✦</div><strong>Need a hand?</strong><p>Build better forms with a little help.</p><button class="text-button" id="helpBtn">Explore tips →</button></div>
+        <button class="profile" id="profileButton" type="button" aria-label="Open profile menu"><div class="avatar">NF</div><div class="profile-info"><strong>Noor Fatima</strong><small>Workspace owner</small></div><span class="dots">•••</span></button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="crumb">Dashboard</strong></div>
+        <div class="top-actions"><span class="status-dot"></span><span class="saved-label">All changes saved</span><button class="icon-button" title="Notifications">♧</button><div class="avatar small">NF</div></div>
+      </header>
+      <div class="content" id="content"></div>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" id="modal"></div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
